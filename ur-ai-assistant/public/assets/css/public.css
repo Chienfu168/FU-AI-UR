@@ -1056,10 +1056,17 @@
 
 /* 新版前台主容器：避免舊版 .ur-ai-box 限定導致樣式未套用 */
 .ur-ai-assistant {
-    /* 預設滿版：填滿所在內容區（彈性 100%）。個別頁面仍可用
-       短碼參數 max_width="1180px" 之類覆蓋成固定寬度。 */
-    max-width: 100%;
-    margin: 48px auto 64px;
+    /* 預設「適度放寬」：以視窗寬度為基準置中，突破佈景主題內容欄的限制，
+       放寬到最多 1480px（94vw，兩側保留安全間距，不會出現橫向捲軸）。
+       採 left:50% + translateX(-50%) 自我置中，無論是否被 max-width 收斂
+       都會對齊視窗中央。個別頁面仍可用短碼參數 max_width="1180px" 之類
+       覆蓋成固定寬度（會以該值為上限、仍置中）。 */
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94vw;
+    max-width: 1480px;
+    margin: 48px 0 64px;
     padding: 0 20px;
     color: #0f172a;
     box-sizing: border-box;
@@ -1230,7 +1237,9 @@
 /* 手機與平板 */
 @media (max-width: 782px) {
     .ur-ai-assistant {
-        margin: 28px auto 44px;
+        /* 手機：放寬到接近滿版（96vw），維持 left/transform 置中。 */
+        width: 96vw;
+        margin: 28px 0 44px;
         padding: 0 12px;
     }
 
